@@ -12,8 +12,8 @@ using proyectofinal.Context;
 namespace proyectofinal.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251203143151_Proyecto")]
-    partial class Proyecto
+    [Migration("20251205220219_Concecionaria")]
+    partial class Concecionaria
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,15 +25,15 @@ namespace proyectofinal.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("proyectofinal.Entities.Carros", b =>
+            modelBuilder.Entity("Carros", b =>
                 {
-                    b.Property<int>("IdVehiculo")
+                    b.Property<int>("CarroId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdVehiculo"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CarroId"));
 
-                    b.Property<int>("Anio")
+                    b.Property<int>("Año")
                         .HasColumnType("int");
 
                     b.Property<string>("Color")
@@ -41,9 +41,8 @@ namespace proyectofinal.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Estado")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("EstaVendido")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Marca")
                         .IsRequired()
@@ -55,37 +54,31 @@ namespace proyectofinal.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<decimal>("Precio")
+                    b.Property<decimal>("PrecioCompra")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("Tipo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<decimal>("PrecioVenta")
+                        .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("VIN")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("IdVehiculo");
+                    b.HasKey("CarroId");
 
                     b.ToTable("Carros", (string)null);
                 });
 
             modelBuilder.Entity("proyectofinal.Entities.Clientes", b =>
                 {
-                    b.Property<int>("IdCliente")
+                    b.Property<int>("ClienteId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdCliente"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ClienteId"));
 
                     b.Property<string>("Apellido")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<string>("DNI")
+                    b.Property<string>("Cedula")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
@@ -108,89 +101,138 @@ namespace proyectofinal.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.HasKey("IdCliente");
+                    b.HasKey("ClienteId");
 
                     b.ToTable("Clientes", (string)null);
                 });
 
             modelBuilder.Entity("proyectofinal.Entities.Compra", b =>
                 {
-                    b.Property<int>("IdCompra")
+                    b.Property<int>("CompraId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdCompra"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CompraId"));
+
+                    b.Property<int?>("CarroId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("FechaCompra")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("IdProveedor")
-                        .HasColumnType("int");
-
-                    b.Property<int>("IdVehiculo")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("PrecioCompra")
+                    b.Property<decimal>("MontoTotal")
                         .HasColumnType("decimal(12,2)");
 
-                    b.HasKey("IdCompra");
+                    b.Property<int>("ProveedorId")
+                        .HasColumnType("int");
 
-                    b.HasIndex("IdProveedor");
+                    b.HasKey("CompraId");
 
-                    b.HasIndex("IdVehiculo");
+                    b.HasIndex("CarroId");
+
+                    b.HasIndex("ProveedorId");
 
                     b.ToTable("Compras", (string)null);
                 });
 
             modelBuilder.Entity("proyectofinal.Entities.Empleados", b =>
                 {
-                    b.Property<int>("IdEmpleado")
+                    b.Property<int>("EmpleadoId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdEmpleado"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EmpleadoId"));
 
                     b.Property<string>("Apellido")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<string>("Cargo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("FechaContratacion")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("Puesto")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Salario")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Telefono")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("IdEmpleado");
+                    b.HasKey("EmpleadoId");
 
                     b.ToTable("Empleados", (string)null);
                 });
 
-            modelBuilder.Entity("proyectofinal.Entities.Proveedor", b =>
+            modelBuilder.Entity("proyectofinal.Entities.ImagenCarro", b =>
                 {
-                    b.Property<int>("IdProveedor")
+                    b.Property<int>("ImagenCarroId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdProveedor"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ImagenCarroId"));
+
+                    b.Property<int>("CarroId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<bool>("EsPrincipal")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UrlImagen")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("ImagenCarroId");
+
+                    b.HasIndex("CarroId");
+
+                    b.ToTable("ImagenesCarro", (string)null);
+                });
+
+            modelBuilder.Entity("proyectofinal.Entities.Proveedor", b =>
+                {
+                    b.Property<int>("ProveedorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProveedorId"));
+
+                    b.Property<string>("ContactoPrincipal")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Direccion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("Nombre")
+                    b.Property<string>("NombreEmpresa")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
@@ -200,20 +242,23 @@ namespace proyectofinal.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.HasKey("IdProveedor");
+                    b.HasKey("ProveedorId");
 
                     b.ToTable("Proveedores", (string)null);
                 });
 
             modelBuilder.Entity("proyectofinal.Entities.Servicio", b =>
                 {
-                    b.Property<int>("IdServicio")
+                    b.Property<int>("ServicioId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdServicio"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ServicioId"));
 
-                    b.Property<decimal>("Costo")
+                    b.Property<int>("CarroId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("CostoManoDeObra")
                         .HasColumnType("decimal(10,2)");
 
                     b.Property<string>("Descripcion")
@@ -221,113 +266,124 @@ namespace proyectofinal.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
-                    b.Property<DateTime>("FechaServicio")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("NombreServicio")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("IdVehiculo")
-                        .HasColumnType("int");
+                    b.HasKey("ServicioId");
 
-                    b.HasKey("IdServicio");
-
-                    b.HasIndex("IdVehiculo");
+                    b.HasIndex("CarroId");
 
                     b.ToTable("Servicios", (string)null);
                 });
 
             modelBuilder.Entity("proyectofinal.Entities.Ventas", b =>
                 {
-                    b.Property<int>("IdVenta")
+                    b.Property<int>("VentaId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdVenta"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VentaId"));
+
+                    b.Property<int?>("CarroId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EmpleadoId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("FechaVenta")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("IdCliente")
-                        .HasColumnType("int");
+                    b.Property<string>("MetodoPago")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("IdEmpleado")
-                        .HasColumnType("int");
-
-                    b.Property<int>("IdVehiculo")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("PrecioVenta")
+                    b.Property<decimal>("MontoTotal")
                         .HasColumnType("decimal(12,2)");
 
-                    b.HasKey("IdVenta");
+                    b.HasKey("VentaId");
 
-                    b.HasIndex("IdCliente");
+                    b.HasIndex("CarroId");
 
-                    b.HasIndex("IdEmpleado");
+                    b.HasIndex("ClienteId");
 
-                    b.HasIndex("IdVehiculo");
+                    b.HasIndex("EmpleadoId");
 
                     b.ToTable("Ventas", (string)null);
                 });
 
             modelBuilder.Entity("proyectofinal.Entities.Compra", b =>
                 {
+                    b.HasOne("Carros", "Carro")
+                        .WithMany("Compras")
+                        .HasForeignKey("CarroId");
+
                     b.HasOne("proyectofinal.Entities.Proveedor", "Proveedor")
                         .WithMany("Compras")
-                        .HasForeignKey("IdProveedor")
+                        .HasForeignKey("ProveedorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("proyectofinal.Entities.Carros", "Vehiculo")
-                        .WithMany("Compras")
-                        .HasForeignKey("IdVehiculo")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("Carro");
 
                     b.Navigation("Proveedor");
+                });
 
-                    b.Navigation("Vehiculo");
+            modelBuilder.Entity("proyectofinal.Entities.ImagenCarro", b =>
+                {
+                    b.HasOne("Carros", "Carro")
+                        .WithMany("Imagenes")
+                        .HasForeignKey("CarroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Carro");
                 });
 
             modelBuilder.Entity("proyectofinal.Entities.Servicio", b =>
                 {
-                    b.HasOne("proyectofinal.Entities.Carros", "Vehiculo")
+                    b.HasOne("Carros", "Carro")
                         .WithMany("Servicios")
-                        .HasForeignKey("IdVehiculo")
+                        .HasForeignKey("CarroId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Vehiculo");
+                    b.Navigation("Carro");
                 });
 
             modelBuilder.Entity("proyectofinal.Entities.Ventas", b =>
                 {
+                    b.HasOne("Carros", "Carro")
+                        .WithMany("Ventas")
+                        .HasForeignKey("CarroId");
+
                     b.HasOne("proyectofinal.Entities.Clientes", "Cliente")
                         .WithMany("Ventas")
-                        .HasForeignKey("IdCliente")
+                        .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("proyectofinal.Entities.Empleados", "Empleado")
                         .WithMany("Ventas")
-                        .HasForeignKey("IdEmpleado")
+                        .HasForeignKey("EmpleadoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("proyectofinal.Entities.Carros", "Vehiculo")
-                        .WithMany("Ventas")
-                        .HasForeignKey("IdVehiculo")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("Carro");
 
                     b.Navigation("Cliente");
 
                     b.Navigation("Empleado");
-
-                    b.Navigation("Vehiculo");
                 });
 
-            modelBuilder.Entity("proyectofinal.Entities.Carros", b =>
+            modelBuilder.Entity("Carros", b =>
                 {
                     b.Navigation("Compras");
+
+                    b.Navigation("Imagenes");
 
                     b.Navigation("Servicios");
 

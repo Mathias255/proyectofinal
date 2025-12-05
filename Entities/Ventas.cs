@@ -2,19 +2,19 @@
 {
     public class Ventas
     {
-        public int IdVenta { get; set; }
-
-        public int IdCliente { get; set; }
-        public Clientes Cliente { get; set; }
-
-        public int IdVehiculo { get; set; }
-        public Carros Vehiculo { get; set; }
-
-        public int IdEmpleado { get; set; }
-        public Empleados Empleado { get; set; }
-
+        public int VentaId { get; set; }
         public DateTime FechaVenta { get; set; }
-        public decimal PrecioVenta { get; set; }
+        public decimal MontoTotal { get; set; }
+
+        public int? CarroId { get; set; }
+        public int ClienteId { get; set; }
+        public int EmpleadoId { get; set; }
+        public string MetodoPago { get; set; }
+
+        // PROPIEDADES DE NAVEGACIÓN (Objetos)
+        public Clientes Cliente { get; set; }
+        public Carros Carro { get; set; }
+        public Empleados Empleado { get; set; }
     }
 }
 

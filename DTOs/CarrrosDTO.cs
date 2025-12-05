@@ -2,14 +2,13 @@
 {
     public class CarrrosDTO
     {
-        public int IdVehiculo { get; set; }
+        public int CarroId { get; set; }
         public string Marca { get; set; }
         public string Modelo { get; set; }
-        public int Anio { get; set; }
-        public string Tipo { get; set; }
-        public decimal Precio { get; set; }
+        public int Año { get; set; }
+        public decimal PrecioCompra { get; set; }
+        public decimal PrecioVenta { get; set; }
         public string Color { get; set; }
-        public string VIN { get; set; }
-        public string Estado { get; set; }
+        public bool EstaVendido { get; set; }
     }
 }

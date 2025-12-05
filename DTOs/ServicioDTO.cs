@@ -4,12 +4,12 @@ namespace proyectofinal.DTOs
 {
     public class ServicioDTO
     {
-        public int IdServicio { get; set; }
-        public int IdVehiculo { get; set; }
-        public Carros Vehiculo { get; set; }
-
+        public int ServicioId { get; set; }
+        public string NombreServicio { get; set; }
+        public decimal CostoManoDeObra { get; set; }
         public string Descripcion { get; set; }
-        public decimal Costo { get; set; }
-        public DateTime FechaServicio { get; set; }
+
+        // CLAVE FORÁNEA
+        public int CarroId { get; set; }
     }
 }

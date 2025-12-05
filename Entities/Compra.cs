@@ -2,15 +2,21 @@
 {
     public class Compra
     {
-        public int IdCompra { get; set; }
-
-        public int IdProveedor { get; set; }
-        public Proveedor Proveedor { get; set; }
-
-        public int IdVehiculo { get; set; }
-        public Carros Vehiculo { get; set; }
-
+        public int CompraId { get; set; }
         public DateTime FechaCompra { get; set; }
-        public decimal PrecioCompra { get; set; }
+        public decimal MontoTotal { get; set; }
+
+        public int? CarroId { get; set; }
+        public int ProveedorId { get; set; }
+        public string Descripcion { get; set; }
+
+        // PROPIEDADES DE NAVEGACIÓN (Objetos)
+        public Proveedor Proveedor { get; set; }
+        public Carros Carro { get; set; }
+
+        public Compra()
+        {
+            FechaCompra = DateTime.Now;
+        }
     }
 }

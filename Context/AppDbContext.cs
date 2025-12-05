@@ -16,6 +16,7 @@ namespace proyectofinal.Context
         public DbSet<Proveedor> Proveedores { get; set; }
         public DbSet<Compra> Compras { get; set; }
         public DbSet<Servicio> Servicios { get; set; }
+        public DbSet<ImagenCarro> ImagenesCarro { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -24,14 +25,12 @@ namespace proyectofinal.Context
             // ------------------------------
             modelBuilder.Entity<Clientes>(tb =>
             {
-                tb.HasKey(col => col.IdCliente);
-                tb.Property(col => col.IdCliente).UseIdentityColumn().ValueGeneratedOnAdd();
-
+                tb.HasKey(col => col.ClienteId);
+                tb.Property(col => col.ClienteId).UseIdentityColumn().ValueGeneratedOnAdd();
                 tb.Property(col => col.Nombre).HasMaxLength(200);
                 tb.Property(col => col.Apellido).HasMaxLength(200);
-                tb.Property(col => col.DNI).HasMaxLength(20);
+                tb.Property(col => col.Cedula).HasMaxLength(20);
                 tb.Property(col => col.Telefono).HasMaxLength(20);
-
                 tb.ToTable("Clientes");
             });
 
@@ -40,12 +39,10 @@ namespace proyectofinal.Context
             // ------------------------------
             modelBuilder.Entity<Empleados>(tb =>
             {
-                tb.HasKey(col => col.IdEmpleado);
-                tb.Property(col => col.IdEmpleado).UseIdentityColumn().ValueGeneratedOnAdd();
-
+                tb.HasKey(col => col.EmpleadoId);
+                tb.Property(col => col.EmpleadoId).UseIdentityColumn().ValueGeneratedOnAdd();
                 tb.Property(col => col.Nombre).HasMaxLength(200);
                 tb.Property(col => col.Apellido).HasMaxLength(200);
-
                 tb.ToTable("Empleados");
             });
 
@@ -54,14 +51,11 @@ namespace proyectofinal.Context
             // ------------------------------
             modelBuilder.Entity<Carros>(tb =>
             {
-                tb.HasKey(col => col.IdVehiculo);
-                tb.Property(col => col.IdVehiculo).UseIdentityColumn().ValueGeneratedOnAdd();
-
+                tb.HasKey(col => col.CarroId);
+                tb.Property(col => col.CarroId).UseIdentityColumn().ValueGeneratedOnAdd();
                 tb.Property(col => col.Marca).HasMaxLength(100);
                 tb.Property(col => col.Modelo).HasMaxLength(100);
                 tb.Property(col => col.Color).HasMaxLength(50);
-                tb.Property(col => col.VIN).HasMaxLength(100);
-
                 tb.ToTable("Carros");
             });
 
@@ -70,13 +64,11 @@ namespace proyectofinal.Context
             // ------------------------------
             modelBuilder.Entity<Proveedor>(tb =>
             {
-                tb.HasKey(col => col.IdProveedor);
-                tb.Property(col => col.IdProveedor).UseIdentityColumn().ValueGeneratedOnAdd();
-
-                tb.Property(col => col.Nombre).HasMaxLength(200);
+                tb.HasKey(col => col.ProveedorId);
+                tb.Property(col => col.ProveedorId).UseIdentityColumn().ValueGeneratedOnAdd();
+                tb.Property(col => col.NombreEmpresa).HasMaxLength(200);
                 tb.Property(col => col.Telefono).HasMaxLength(20);
                 tb.Property(col => col.Email).HasMaxLength(100);
-
                 tb.ToTable("Proveedores");
             });
 
@@ -85,20 +77,19 @@ namespace proyectofinal.Context
             // ------------------------------
             modelBuilder.Entity<Compra>(tb =>
             {
-                tb.HasKey(col => col.IdCompra);
-                tb.Property(col => col.IdCompra).UseIdentityColumn().ValueGeneratedOnAdd();
+                tb.HasKey(col => col.CompraId);
+                tb.Property(col => col.CompraId).UseIdentityColumn().ValueGeneratedOnAdd();
+                tb.Property(col => col.MontoTotal).HasColumnType("decimal(12,2)");
 
-                tb.Property(col => col.PrecioCompra).HasColumnType("decimal(12,2)");
-
-                // Proveedor (1 - N)
+                // Proveedor (1 - N) - CORREGIDO: Usamos el objeto de navegación 'Proveedor'
                 tb.HasOne(col => col.Proveedor)
-                  .WithMany(col => col.Compras)
-                  .HasForeignKey(col => col.IdProveedor);
+                    .WithMany(col => col.Compras)
+                    .HasForeignKey(col => col.ProveedorId);
 
-                // Vehículo (1 - N)
-                tb.HasOne(col => col.Vehiculo)
-                  .WithMany(col => col.Compras)
-                  .HasForeignKey(col => col.IdVehiculo);
+                // Carro (1 - N) - CORREGIDO: Usamos el objeto de navegación 'Carro'
+                tb.HasOne(col => col.Carro)
+                    .WithMany(col => col.Compras)
+                    .HasForeignKey(col => col.CarroId);
 
                 tb.ToTable("Compras");
             });
@@ -108,15 +99,15 @@ namespace proyectofinal.Context
             // ------------------------------
             modelBuilder.Entity<Servicio>(tb =>
             {
-                tb.HasKey(col => col.IdServicio);
-                tb.Property(col => col.IdServicio).UseIdentityColumn().ValueGeneratedOnAdd();
-
+                tb.HasKey(col => col.ServicioId);
+                tb.Property(col => col.ServicioId).UseIdentityColumn().ValueGeneratedOnAdd();
                 tb.Property(col => col.Descripcion).HasMaxLength(300);
-                tb.Property(col => col.Costo).HasColumnType("decimal(10,2)");
+                tb.Property(col => col.CostoManoDeObra).HasColumnType("decimal(10,2)");
 
-                tb.HasOne(col => col.Vehiculo)
-                  .WithMany(col => col.Servicios)
-                  .HasForeignKey(col => col.IdVehiculo);
+                // Carro (1 - N) - CORREGIDO: Usamos el objeto de navegación 'Carro'
+                tb.HasOne(col => col.Carro)
+                    .WithMany(col => col.Servicios)
+                    .HasForeignKey(col => col.CarroId);
 
                 tb.ToTable("Servicios");
             });
@@ -126,27 +117,45 @@ namespace proyectofinal.Context
             // ------------------------------
             modelBuilder.Entity<Ventas>(tb =>
             {
-                tb.HasKey(col => col.IdVenta);
-                tb.Property(col => col.IdVenta).UseIdentityColumn().ValueGeneratedOnAdd();
+                tb.HasKey(col => col.VentaId);
+                tb.Property(col => col.VentaId).UseIdentityColumn().ValueGeneratedOnAdd();
+                tb.Property(col => col.MontoTotal).HasColumnType("decimal(12,2)");
 
-                tb.Property(col => col.PrecioVenta).HasColumnType("decimal(12,2)");
-
-                // Cliente (1 - N)
+                // Cliente (1 - N) - CORREGIDO: Usamos el objeto de navegación 'Cliente'
                 tb.HasOne(col => col.Cliente)
-                  .WithMany(col => col.Ventas)
-                  .HasForeignKey(col => col.IdCliente);
+                    .WithMany(col => col.Ventas)
+                    .HasForeignKey(col => col.ClienteId);
 
-                // Vehículo (1 - N)
-                tb.HasOne(col => col.Vehiculo)
-                  .WithMany(col => col.Ventas)
-                  .HasForeignKey(col => col.IdVehiculo);
+                // Carro (1 - N) - CORREGIDO: Usamos el objeto de navegación 'Carro'
+                tb.HasOne(col => col.Carro)
+                    .WithMany(col => col.Ventas)
+                    .HasForeignKey(col => col.CarroId);
 
-                // Empleado (1 - N)
+                // Empleado (1 - N) - CORREGIDO: Usamos el objeto de navegación 'Empleado'
                 tb.HasOne(col => col.Empleado)
-                  .WithMany(col => col.Ventas)
-                  .HasForeignKey(col => col.IdEmpleado);
+                    .WithMany(col => col.Ventas)
+                    .HasForeignKey(col => col.EmpleadoId);
 
                 tb.ToTable("Ventas");
+            });
+
+            // ------------------------------
+            // IMAGENES DE CARROS (Nuevo)
+            // ------------------------------
+            modelBuilder.Entity<ImagenCarro>(tb =>
+            {
+                tb.HasKey(col => col.ImagenCarroId);
+                tb.Property(col => col.ImagenCarroId).UseIdentityColumn().ValueGeneratedOnAdd();
+                tb.Property(col => col.UrlImagen).HasMaxLength(500).IsRequired();
+                tb.Property(col => col.Descripcion).HasMaxLength(300);
+
+                // Relación (1 - N): Un carro tiene muchas imágenes - CORREGIDO: Usamos el objeto de navegación 'Carro'
+                tb.HasOne(col => col.Carro)
+                    .WithMany(col => col.Imagenes)
+                    .HasForeignKey(col => col.CarroId)
+                    .IsRequired();
+
+                tb.ToTable("ImagenesCarro");
             });
         }
     }

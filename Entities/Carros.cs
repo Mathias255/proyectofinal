@@ -1,23 +1,18 @@
-﻿namespace proyectofinal.Entities
+﻿using proyectofinal.Entities;
+public class Carros
 {
-    public class Carros
-    {
-        public int IdVehiculo { get; set; }
-        public string Marca { get; set; }
-        public string Modelo { get; set; }
-        public int Anio { get; set; }
-        public string Tipo { get; set; }
-        public decimal Precio { get; set; }
-        public string Color { get; set; }
-        public string VIN { get; set; }
-        public string Estado { get; set; }
+    public int CarroId { get; set; }
+    public string Marca { get; set; }
+    public string Modelo { get; set; }
+    public int Año { get; set; }
+    public decimal PrecioCompra { get; set; }
+    public decimal PrecioVenta { get; set; }
+    public string Color { get; set; }
+    public bool EstaVendido { get; set; }
 
-        public List<Servicio> Servicios { get; set; }
-
-        // 🔥 Agregar esta línea para que EF pueda mapear las compras del vehículo
-        public List<Compra> Compras { get; set; }
-
-        // 🔥 También para ventas (si lo usas)
-        public List<Ventas> Ventas { get; set; }
-    }
+    // PROPIEDADES DE NAVEGACIÓN (Colecciones)
+    public ICollection<Ventas> Ventas { get; set; } = new List<Ventas>();
+    public ICollection<Compra> Compras { get; set; } = new List<Compra>();
+    public ICollection<Servicio> Servicios { get; set; } = new List<Servicio>();
+    public ICollection<ImagenCarro> Imagenes { get; set; } = new List<ImagenCarro>();
 }
